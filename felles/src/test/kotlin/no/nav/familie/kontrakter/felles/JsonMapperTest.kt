@@ -3,6 +3,7 @@ package no.nav.familie.kontrakter.felles
 import no.nav.familie.kontrakter.felles.oppdrag.Utbetalingsperiode
 import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -26,6 +27,11 @@ data class TestDataMedNorskeTegnIKey(
 class EmptyBean
 
 class JsonMapperTest {
+    @Test
+    fun `skal gi samme mapper ved hver bruk`() {
+        assertSame(jsonMapper, jsonMapper)
+    }
+
     @Test
     fun `utbetalingsperiode kan leses med null, utelatt og utfylt sluttdato`() {
         val json =

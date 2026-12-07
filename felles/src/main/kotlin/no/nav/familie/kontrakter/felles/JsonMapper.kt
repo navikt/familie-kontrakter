@@ -7,8 +7,7 @@ import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.KotlinFeature
 import tools.jackson.module.kotlin.KotlinModule
 
-val jsonMapper: JsonMapper
-    get() = jsonMapperBuilder.build()
+val jsonMapper: JsonMapper by lazy { jsonMapperBuilder.build() }
 
 val jsonMapperBuilder: JsonMapper.Builder =
     JsonMapper
